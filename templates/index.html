@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Hotel Questionnaire Valorisation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="home-container">
+        <img src="{{ url_for('static', filename='logo_hotel.svg') }}" alt="Logo Hôtel" class="logo">
+        <h1>Questionnaire de Valorisation Hôtelière</h1>
+        <p>Bienvenue sur notre plateforme d’évaluation des établissements hôteliers.</p>
+        <a href="{{ url_for('questionnaire') }}" class="btn">Démarrer le questionnaire</a>
+    </div>
+</body>
+</html>

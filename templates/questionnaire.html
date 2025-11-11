@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Hotel Questionnaire Valorisation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Questionnaire de Valorisation Hôtelière</h1>
+        {% if success %}
+        <div class="alert-success">✅ Merci ! Vos réponses ont bien été enregistrées.</div>
+        <a href="{{ url_for('questionnaire') }}" class="btn">Remplir un autre questionnaire</a>
+        {% else %}
+        <form method="POST">
+            {% for q in questions %}
+                <label>{{ loop.index }}. {{ q[0] }}</label>
+                {% if q[1] == 'text' %}
+                    <input type="text" name="{{ loop.index0 }}" required>
+                {% elif q[1] == 'number' %}
+                    <input type="number" name="{{ loop.index0 }}" required>
+                {% else %}
+                    <select name="{{ loop.index0 }}" required>
+                        {% for opt in q[1] %}
+                            <option value="{{ opt }}">{{ opt }}</option>
+                        {% endfor %}
+                    </select>
+                {% endif %}
+            {% endfor %}
+            <button type="submit">Envoyer</button>
+        </form>
+        {% endif %}
+        <div class="footer">
+            <a href="{{ url_for('admin') }}">Espace administrateur</a>
+        </div>
+    </div>
+</body>
+</html>
